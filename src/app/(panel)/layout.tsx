@@ -2,8 +2,15 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Backdrop, Brand } from "@/components/brand";
+import { Pajzsi } from "@/components/pajzsi/pajzsi";
+import { aiAvailable } from "@/lib/ai";
+import { askAssistant, assistantBriefing } from "@/lib/actions/assistant";
+import { submitTicket } from "@/lib/actions/tickets";
 import { SidebarNav } from "@/components/sidebar-nav";
 import { UserCard, UserCardSkeleton } from "@/components/user-card";
+
+// Pajzsi csevegése bármelyik oldalról indulhat.
+export const maxDuration = 60;
 
 export default function PanelLayout({ children }: { children: ReactNode }) {
   return (
@@ -38,8 +45,9 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
             <SidebarNav compact />
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">{children}</main>
+        <main className="mx-auto max-w-6xl px-5 py-8 pb-28 sm:px-8 lg:py-12 lg:pb-28">{children}</main>
       </div>
+      <Pajzsi aiOn={aiAvailable()} api={{ ask: askAssistant, briefing: assistantBriefing, ticket: submitTicket }} />
     </div>
   );
 }
